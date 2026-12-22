@@ -4,7 +4,8 @@ Prototype **front-end uniquement** construit avec Next.js 16, React 19, TypeScri
 
 ## Fonctionnalités de la démo
 
-- Page d’accueil responsive avec visuel orbital CSS et cartes interactives
+- Page d’accueil responsive avec preview produit, sidebar glassmorphism et cartes interactives
+- Interface inspirée de ChatGPT avec suggestions, messages et composer flottant
 - Navigation entre l’accueil, la connexion, l’inscription et le dashboard
 - Session de démonstration simulée dans le navigateur
 - Dashboard avec statistiques et activité récente

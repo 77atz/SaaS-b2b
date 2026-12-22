@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { OrbitalVisual } from './orbital-visual';
+import { ProductPreview } from './product-preview';
 
 type AuthLayoutProps = {
   children: ReactNode;
@@ -16,7 +16,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
           <span className="brand-mark" />
           <span>Nexus <em>B2B</em></span>
         </Link>
-        <OrbitalVisual />
+        <ProductPreview />
         <div className="auth-visual-copy">
           <span className="eyebrow">Votre opération, en orbite</span>
           <h2>{title}</h2>

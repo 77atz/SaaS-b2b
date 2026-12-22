@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: 'Connexion' };
 export default function LoginPage() {
   return (
     <AuthLayout
-      title="Retrouvez votre espace de travail."
-      description="Clients, clés API et conversations IA vous attendent dans un dashboard privé et sécurisé."
+      title="Retrouvez votre espace Nexus."
+      description="Votre chat, vos clients et vos outils vous attendent dans une interface sombre et fluide."
     >
       <AuthForm mode="login" />
     </AuthLayout>

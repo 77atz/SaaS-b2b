@@ -2,6 +2,9 @@
 
 import { useState, type FormEvent } from 'react';
 import { useDemo } from './demo-provider';
+import { Icon } from './icon';
+
+const suggestions = ['Préparer un email client', 'Brainstormer un nom de SaaS', 'Structurer mon dashboard'];
 
 export function ChatBox() {
   const { messages, addChatMessage } = useDemo();
@@ -21,55 +24,77 @@ export function ChatBox() {
     setNotice('Message enregistré localement. Aucune réponse IA n’est générée dans cette version front-end.');
   }
 
+  function chooseSuggestion(value: string) {
+    setInput(value);
+    setNotice(null);
+  }
+
   return (
     <section className="chat-panel glass-card" aria-labelledby="chat-panel-title">
-      <div className="panel-header">
-        <div>
-          <h2 id="chat-panel-title">Conversation de démonstration</h2>
-          <p>Les messages sont conservés dans le stockage local de votre navigateur.</p>
+      <div className="chat-panel-header">
+        <div className="chat-agent">
+          <span className="agent-avatar"><Icon name="spark" size={20} /></span>
+          <div>
+            <strong id="chat-panel-title">Assistant Nexus</strong>
+            <span><span className="status-dot" />Démo locale</span>
+          </div>
         </div>
-        <span className="status-badge active">Local</span>
+        <span className="status-badge active">Prêt</span>
       </div>
 
       <div className="chat-log" role="log" aria-live="polite" aria-label="Messages de la conversation">
         {messages.length === 0 ? (
           <div className="empty-state chat-empty">
-            <span className="empty-icon" aria-hidden="true">✦</span>
-            <h3>Commencez une conversation de démo</h3>
-            <p>Le formulaire teste l’ajout local d’un message, sans appel IA.</p>
+            <span className="chat-empty-orb"><Icon name="spark" size={28} /></span>
+            <h3>Qu’allons-nous créer ?</h3>
+            <p>Commencez une conversation de démo ou choisissez une suggestion.</p>
+            <div className="chat-suggestions">
+              {suggestions.map((suggestion) => (
+                <button key={suggestion} type="button" onClick={() => chooseSuggestion(suggestion)}>
+                  {suggestion}<Icon name="arrow" size={14} />
+                </button>
+              ))}
+            </div>
           </div>
         ) : (
           messages.map((message) => (
             <article key={message.id} className={`chat-message ${message.role}`}>
-              <div className="chat-message-meta">
-                <strong>{message.role === 'user' ? 'Vous' : 'Assistant IA'}</strong>
-                <time dateTime={message.created_at}>{message.created_at.slice(11, 16)}</time>
+              {message.role === 'assistant' ? <span className="message-avatar">N</span> : null}
+              <div className="chat-message-body">
+                <div className="chat-message-meta">
+                  <strong>{message.role === 'user' ? 'Vous' : 'Nexus'}</strong>
+                  <time dateTime={message.created_at}>{message.created_at.slice(11, 16)}</time>
+                </div>
+                <p>{message.content}</p>
               </div>
-              <p>{message.content}</p>
             </article>
           ))
         )}
       </div>
 
-      {notice ? <p className="form-success" role="status">{notice}</p> : null}
+      {notice ? <p className="form-success chat-notice" role="status">{notice}</p> : null}
 
       <form className="chat-form" onSubmit={handleSubmit}>
-        <div className="field">
-          <label htmlFor="chat-message">Votre message</label>
+        <div className="composer glass-card">
+          <label htmlFor="chat-message" className="sr-only">Votre message</label>
           <textarea
             id="chat-message"
             name="message"
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            placeholder="Ex. Testez l’ajout d’un message local…"
-            rows={4}
+            placeholder="Écrivez votre message…"
+            rows={3}
             maxLength={4000}
             required
           />
+          <div className="composer-footer">
+            <span>Local · aucune IA connectée</span>
+            <button className="composer-send" type="submit" disabled={!input.trim()}>
+              <Icon name="send" size={16} />
+              <span>Envoyer</span>
+            </button>
+          </div>
         </div>
-        <button className="button primary" type="submit" disabled={!input.trim()}>
-          Enregistrer le message
-        </button>
       </form>
       <p className="chat-note">Cette version ne contient ni API ni connecteur IA.</p>
     </section>
