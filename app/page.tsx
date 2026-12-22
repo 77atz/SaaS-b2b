@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { OrbitalVisual } from '@/components/orbital-visual';
+import { ProductPreview } from '@/components/product-preview';
 import { TiltCard } from '@/components/tilt-card';
 
 const features = [
@@ -43,11 +43,11 @@ export default function HomePage() {
       <main>
         <section className="hero">
           <div className="hero-copy">
-            <span className="eyebrow">Prototype front-end Next.js</span>
-            <h1>Vos clients, vos API et votre IA <span className="gradient-text">en orbite.</span></h1>
+            <span className="eyebrow">Votre espace de travail intelligent</span>
+            <h1>Des idées aux résultats, <span className="gradient-text">en un seul espace.</span></h1>
             <p>
-              Nexus B2B est une interface cliquable complète : dashboard, gestion clients,
-              clés factices et chat local, dans une expérience sombre et accessible.
+              Nexus réunit votre chat, vos clients et vos outils dans une interface SaaS
+              moderne, fluide et pensée pour avancer plus vite.
             </p>
             <div className="hero-actions">
               <Link href="/register" className="button primary">Créer ma démo</Link>
@@ -59,13 +59,13 @@ export default function HomePage() {
               <li>100 % front-end</li>
             </ul>
           </div>
-          <OrbitalVisual />
+          <ProductPreview />
         </section>
 
         <section id="fonctionnalites" className="feature-section" aria-labelledby="features-title">
           <div className="section-heading">
-            <span className="eyebrow">Interactif, sans backend</span>
-            <h2 id="features-title">Une interface, pas une maquette statique.</h2>
+            <span className="eyebrow">Conçu pour avancer</span>
+            <h2 id="features-title">Une expérience SaaS, pas une maquette statique.</h2>
             <p>Les boutons et formulaires fonctionnent avec des données locales de démonstration.</p>
           </div>
           <div className="feature-grid">

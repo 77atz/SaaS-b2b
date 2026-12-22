@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useDemo } from './demo-provider';
+import { Icon } from './icon';
 
 export function LogoutButton() {
   const router = useRouter();
@@ -13,8 +14,9 @@ export function LogoutButton() {
   }
 
   return (
-    <button className="button ghost small" type="button" onClick={handleLogout}>
-      Déconnexion
+    <button className="button ghost small logout-button" type="button" onClick={handleLogout} title="Quitter la démo">
+      <Icon name="logout" size={16} />
+      <span>Quitter</span>
     </button>
   );
 }

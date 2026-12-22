@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: 'Créer un compte' };
 export default function RegisterPage() {
   return (
     <AuthLayout
-      title="Lancez votre opération B2B."
-      description="Créez un compte pour gérer vos clients, générer des clés API et parler à votre moteur IA."
+      title="Créez votre espace Nexus."
+      description="Explorez une interface SaaS moderne avec des données de démonstration locales."
     >
       <AuthForm mode="register" />
     </AuthLayout>
